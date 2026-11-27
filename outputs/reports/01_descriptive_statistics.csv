@@ -1,0 +1,7 @@
+"Variable","Mean","Median","Standard_Deviation","Minimum","Maximum"
+"hour",11.487,12,6.946,0,23
+"lanes",3.494,4,1.705,1,6
+"temperature",27.58,28,7.455,15,40
+"vehicles_involved",2.992,3,1.416,1,5
+"casualties",1.726,1,1.489,0,5
+"risk_score",0.438,0.45,0.218,0.1,1

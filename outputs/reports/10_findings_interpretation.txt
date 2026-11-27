@@ -1,0 +1,125 @@
+================================================
+ROAD ACCIDENT PATTERN ANALYSIS IN INDIA
+FINDINGS AND INTERPRETATION
+================================================
+
+1. DATASET OVERVIEW
+
+Total accident records: 20000 
+Number of cities: 8 
+Number of states: 7 
+Date range: 2022-01-01 to 2025-04-15 
+
+2. ACCIDENT SEVERITY FINDINGS
+
+Severity distribution:
+
+minor major fatal 
+11025  5988  2987 
+
+Severity percentages:
+
+minor major fatal 
+55.12 29.94 14.94 
+
+Most frequent severity category: minor 
+
+3. CITY-WISE FINDINGS
+
+Top city by accident record count: Chandigarh 
+Number of records in that city: 2577 
+
+4. ACCIDENT CAUSE FINDINGS
+
+Most frequently recorded cause: distraction 
+Number of records: 4026 
+
+5. WEATHER FINDINGS
+
+Most frequently recorded weather category: clear 
+
+6. TIME-BASED FINDINGS
+
+Hour with the highest accident record count: 2 
+Number of records: 888 
+
+7. CASUALTY ANALYSIS
+
+Average casualties by severity:
+  accident_severity casualties
+1             fatal       3.00
+2             major       1.49
+3             minor       1.51
+
+8. CHI-SQUARE TEST INTERPRETATION
+
+Test: Association between weather and severity
+
+	Pearson's Chi-squared test
+
+data:  weather_table
+X-squared = 0.26564, df = 4, p-value = 0.9919
+
+
+Interpretation: There is insufficient statistical evidence of an association between weather and accident severity in this dataset.
+
+9. ANOVA INTERPRETATION
+
+                     Df Sum Sq Mean Sq F value Pr(>F)    
+accident_severity     2   5711  2855.4    1478 <2e-16 ***
+Residuals         19997  38636     1.9                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Interpretation: At least one severity group has a statistically different mean casualty count.
+
+10. LINEAR REGRESSION FINDINGS
+
+
+Call:
+lm(formula = risk_score ~ vehicles_involved + casualties + lanes + 
+    temperature + hour + traffic_signal + weather + road_type, 
+    data = accidents)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.33692 -0.12217 -0.01697  0.10219  0.51947 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(>|t|)    
+(Intercept)        1.906e-01  6.130e-03  31.101   <2e-16 ***
+vehicles_involved -1.371e-02  9.269e-04 -14.795   <2e-16 ***
+casualties         2.461e-02  8.811e-04  27.930   <2e-16 ***
+lanes              7.592e-05  6.420e-04   0.118   0.9059    
+temperature       -8.239e-05  1.469e-04  -0.561   0.5748    
+hour               3.917e-03  1.577e-04  24.846   <2e-16 ***
+traffic_signal    -8.379e-04  2.190e-03  -0.383   0.7020    
+weatherfog         3.521e-01  2.683e-03 131.215   <2e-16 ***
+weatherrain        2.514e-01  2.679e-03  93.847   <2e-16 ***
+road_typerural     1.573e-03  2.690e-03   0.585   0.5588    
+road_typeurban     5.050e-03  2.679e-03   1.885   0.0595 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.1548 on 19989 degrees of freedom
+Multiple R-squared:  0.4965,	Adjusted R-squared:  0.4962 
+F-statistic:  1971 on 10 and 19989 DF,  p-value: < 2.2e-16
+
+
+Model R-squared: 0.4965 
+Adjusted R-squared: 0.4962 
+
+11. DATASET LIMITATIONS
+
+- The dataset was downloaded from Kaggle.
+- Its original records have not been independently verified.
+- The dataset may contain simulated or constructed records.
+- Category counts are unusually balanced.
+- The dataset covers only selected cities and states.
+- The year 2025 contains records only through April 15.
+- Statistical associations do not establish causation.
+- The risk score may be derived from other recorded variables.
+
+================================================
+END OF FINDINGS AND INTERPRETATION REPORT
+================================================

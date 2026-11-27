@@ -1,0 +1,59 @@
+ADVANCED STATISTICAL VALIDATION REPORT
+
+1. SHAPIRO-WILK NORMALITY TEST
+
+	Shapiro-Wilk normality test
+
+data:  residual_sample
+W = 0.97341, p-value < 2.2e-16
+
+
+2. FLIGNER-KILLEEN VARIANCE TEST
+
+	Fligner-Killeen test of homogeneity of variances
+
+data:  casualties by accident_severity
+Fligner-Killeen:med chi-squared = 64.452, df = 2, p-value = 1.01e-14
+
+
+3. VARIANCE INFLATION FACTORS
+vehicles_involved        casualties             lanes       temperature              hour    traffic_signal 
+            1.436             1.436             1.000             1.000             1.000             1.000 
+       weatherfog       weatherrain    road_typerural    road_typeurban 
+            1.331             1.332             1.339             1.339 
+
+4. COOK'S DISTANCE
+Influence threshold: 2e-04 
+Influential observations: 768 
+
+5. REGRESSION MODEL
+
+Call:
+lm(formula = risk_score ~ vehicles_involved + casualties + lanes + 
+    temperature + hour + traffic_signal + weather + road_type, 
+    data = accidents)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.33692 -0.12217 -0.01697  0.10219  0.51947 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(>|t|)    
+(Intercept)        1.906e-01  6.130e-03  31.101   <2e-16 ***
+vehicles_involved -1.371e-02  9.269e-04 -14.795   <2e-16 ***
+casualties         2.461e-02  8.811e-04  27.930   <2e-16 ***
+lanes              7.592e-05  6.420e-04   0.118   0.9059    
+temperature       -8.239e-05  1.469e-04  -0.561   0.5748    
+hour               3.917e-03  1.577e-04  24.846   <2e-16 ***
+traffic_signal    -8.379e-04  2.190e-03  -0.383   0.7020    
+weatherfog         3.521e-01  2.683e-03 131.215   <2e-16 ***
+weatherrain        2.514e-01  2.679e-03  93.847   <2e-16 ***
+road_typerural     1.573e-03  2.690e-03   0.585   0.5588    
+road_typeurban     5.050e-03  2.679e-03   1.885   0.0595 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.1548 on 19989 degrees of freedom
+Multiple R-squared:  0.4965,	Adjusted R-squared:  0.4962 
+F-statistic:  1971 on 10 and 19989 DF,  p-value: < 2.2e-16
+
